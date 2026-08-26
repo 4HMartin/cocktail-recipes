@@ -1,4 +1,4 @@
-
+import { NavLink } from 'react-router-dom'
 
 export default function Header(){
     return (
@@ -9,8 +9,19 @@ export default function Header(){
                         <img src="/logo.svg" alt="Imagotype" className="w-32" />
                     </div>
 
-                    <nav>
-
+                    <nav className='flex gap-4'>
+                        <NavLink to="/" className={
+                            ({isActive}) => 
+                                isActive ? 'text-orange-500 uppercase font-bold' : 'text-white uppercase font-bold'
+                        }>
+                            Home
+                        </NavLink>
+                        <NavLink to="/favorites" className={
+                            ({isActive}) => 
+                                isActive ? 'text-orange-500 uppercase font-bold' : 'text-white uppercase font-bold'
+                        }>
+                            Favorites
+                        </NavLink>
                     </nav>
                 </div>
             </div>
