@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+@utility header-bg-image {
+    background-image: url('/bg.jpg');
+}
