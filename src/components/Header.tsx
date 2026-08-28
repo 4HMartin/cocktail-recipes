@@ -8,6 +8,7 @@ export default function Header(){
     const isHome = useMemo(() => pathname === '/', [pathname]);
 
     const fetchCategories = useAppStore((state) => state.fetchCategories);
+    const categories = useAppStore((state) => state.categories);
 
     useEffect(() => {
         fetchCategories();
@@ -17,10 +18,11 @@ export default function Header(){
         <header className={isHome ? 'header-bg-image bg-no-repeat bg-cover bg-position-[50%_60%]' : 'bg-slate-800'}>
             <div className="mx-auto container px-5 py-16">
                 <div className="flex justify-between items-center">
+                    {/* IMAGOTYPE */}
                     <div>
                         <img src="/logo.svg" alt="Imagotype" className="w-32" />
                     </div>
-
+                    {/* NAVBAR */}
                     <nav className='flex gap-4'>
                         <NavLink to="/" className={
                             ({isActive}) => 
@@ -66,6 +68,13 @@ export default function Header(){
                                 className='p-3 w-full rounded-lg focus:outline-none bg-white'
                             >
                                 <option value="">-- Select a category --</option>
+                                {categories &&
+                                    categories.drinks?.map((item) => (
+                                        <option key={item.strCategory} value={item.strCategory}>
+                                            {item.strCategory}
+                                        </option>
+                                    ))
+                                }
                             </select>
                         </div>
 
