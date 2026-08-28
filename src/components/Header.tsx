@@ -1,4 +1,4 @@
-import {useEffect, useMemo} from 'react'
+import {type ChangeEvent, useEffect, useMemo, useState} from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {useAppStore} from "../stores/useAppStore.ts";
 
@@ -6,6 +6,17 @@ export default function Header(){
 
     const {pathname} = useLocation();
     const isHome = useMemo(() => pathname === '/', [pathname]);
+
+    const [searchFilters, setSearchFilters] = useState({
+        ingredient: '',
+        category: '',
+    });
+    const handleChange = (e:ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLSelectElement>) => {
+        setSearchFilters({
+            ...searchFilters,
+            [e.target.name]: e.target.value,
+        })
+    }
 
     const fetchCategories = useAppStore((state) => state.fetchCategories);
     const categories = useAppStore((state) => state.categories);
@@ -54,6 +65,8 @@ export default function Header(){
                                 type="text"
                                 className='p-3 w-full rounded-lg focus:outline-none bg-white'
                                 placeholder='Name or Ingedient. Ex. Vodka, Tequila, Coffee'
+                                value={searchFilters.ingredient}
+                                onChange={handleChange}
                             />
                         </div>
 
@@ -66,6 +79,8 @@ export default function Header(){
                                 id="category"
                                 name="category"
                                 className='p-3 w-full rounded-lg focus:outline-none bg-white'
+                                value={searchFilters.category}
+                                onChange={handleChange}
                             >
                                 <option value="">-- Select a category --</option>
                                 {categories &&
