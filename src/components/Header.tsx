@@ -1,10 +1,17 @@
-import { useMemo } from 'react'
+import {useEffect, useMemo} from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import {useAppStore} from "../stores/useAppStore.ts";
 
 export default function Header(){
 
     const {pathname} = useLocation();
-    const isHome = useMemo(() => pathname === '/', [pathname])
+    const isHome = useMemo(() => pathname === '/', [pathname]);
+
+    const fetchCategories = useAppStore((state) => state.fetchCategories);
+
+    useEffect(() => {
+        fetchCategories();
+    },[]);
 
     return (
         <header className={isHome ? 'header-bg-image bg-no-repeat bg-cover bg-position-[50%_60%]' : 'bg-slate-800'}>

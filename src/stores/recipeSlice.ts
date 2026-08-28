@@ -1,16 +1,20 @@
 import type { StateCreator } from "zustand"
-import getCategories from "../services/RecipeService.ts";
-
-type Category = object
+import { getCategories } from "../services/RecipeService.ts";
+import type {Categories} from "../types";
 
 export type RecipesSliceTypes = {
-    categories: Category[]
+    categories: Categories
     fetchCategories: () => Promise<void>
 }
 
-export const createRecipeSlice: StateCreator<RecipesSliceTypes> = () => ({
-    categories: [],
+export const createRecipeSlice: StateCreator<RecipesSliceTypes> = (set) => ({
+    categories: {
+        drinks: []
+    },
     fetchCategories: async () => {
-        getCategories()
+        const categories = await getCategories();
+        set({
+            categories: categories,
+        })
     }
 })
