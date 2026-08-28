@@ -1,13 +1,14 @@
 import {type ChangeEvent, useEffect, useMemo, useState} from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {useAppStore} from "../stores/useAppStore.ts";
+import type {SearchFilters} from "../types";
 
 export default function Header(){
 
     const {pathname} = useLocation();
     const isHome = useMemo(() => pathname === '/', [pathname]);
 
-    const [searchFilters, setSearchFilters] = useState({
+    const [searchFilters, setSearchFilters] = useState<SearchFilters>({
         ingredient: '',
         category: '',
     });
@@ -18,12 +19,27 @@ export default function Header(){
         })
     }
 
+    // From main store useAppStore
     const fetchCategories = useAppStore((state) => state.fetchCategories);
     const categories = useAppStore((state) => state.categories);
+    const searchRecipes = useAppStore((state) => state.searchRecipes);
 
     useEffect(() => {
         fetchCategories();
     },[]);
+
+    const handleSubmit = (e: { preventDefault: () => void; }) =>{
+        e.preventDefault();
+
+        // TODO: validate
+        if(Object.values(searchFilters).includes('')){
+            console.log('All the fields are required');
+            return;
+        }
+
+        // Query the recipes
+        searchRecipes(searchFilters);
+    }
 
     return (
         <header className={isHome ? 'header-bg-image bg-no-repeat bg-cover bg-position-[50%_60%]' : 'bg-slate-800'}>
@@ -52,6 +68,7 @@ export default function Header(){
 
                 {isHome &&
                     <form
+                        onSubmit={handleSubmit}
                         className='md:w-1/2 2xl:w-1/3 bg-orange-400 my-32 p-10 rounded-lg shadow space-y-6'
                     >
                         {/* NAME FIELD */}
