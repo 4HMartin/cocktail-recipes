@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import {useAppStore} from "../stores/useAppStore.ts";
 import Header from "../components/Header";
 import Modal from "../components/Modal.tsx";
+import Notification from "../components/Notification";
 
 export default function Layout(){
 
@@ -20,6 +21,7 @@ export default function Layout(){
             </main>
 
             <Modal />
+            <Notification />
         </>
     )
 }
