@@ -22,7 +22,7 @@ export default function IndexPage(){
                     ))}
                 </div>
             ) : (
-                <p>No drinks found</p>
+                <p className="text-center font-bold text-lg">The search result will be displayed here.</p>
             )}
         </>
     )
