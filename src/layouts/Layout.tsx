@@ -1,8 +1,16 @@
+import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
+import {useAppStore} from "../stores/useAppStore.ts";
 import Header from "../components/Header";
 import Modal from "../components/Modal.tsx";
 
 export default function Layout(){
+
+    const loadFromStorage = useAppStore((state) => state.loadFromStorage);
+    useEffect(() => {
+        loadFromStorage()
+    },[])
+
     return(
         <>
             <Header />

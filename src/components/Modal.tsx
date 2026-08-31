@@ -9,6 +9,7 @@ export default function Modal() {
     const closeModal = useAppStore((state) => state.closeModal);
     const selectedRecipe = useAppStore((state) => state.selectedRecipe);
     const handleClickFavorite = useAppStore((state) => state.handleClickFavorite);
+    const favoriteExists = useAppStore((state) => state.favoriteExists);
 
     /** Loop through the available ingredient and measure and create an array entry */
     const renderIngredients = () => {
@@ -20,7 +21,7 @@ export default function Modal() {
             if (ingredient && measure) {
                 ingredients.push(
                     <li key={i} className="text-lg font-normal">
-                        {ingredient} - {measure}
+                        ▹ {ingredient} ⇢ {measure}
                     </li>
                 )
             }
@@ -74,7 +75,7 @@ export default function Modal() {
                                     <DialogTitle as="h3" className="text-gray-900 text-2xl font-extrabold my-5">
                                         Ingredients and quantities
                                     </DialogTitle>
-                                    <ul className="list-disc">
+                                    <ul className="list-none">
                                         {renderIngredients()}
                                     </ul>
 
@@ -102,9 +103,12 @@ export default function Modal() {
                                         <button
                                             type="button"
                                             className="w-full rounded bg-orange-600 p-3 font-bold uppercase text-white shadow hover:bg-orange-500"
-                                            onClick={() => handleClickFavorite(selectedRecipe)}
+                                            onClick={() => {
+                                                handleClickFavorite(selectedRecipe)
+                                                closeModal()
+                                            }}
                                         >
-                                            Add to Favorites
+                                            {favoriteExists(selectedRecipe.idDrink) ? 'Remove from Favorites' : 'Add to Favorites'}
                                         </button>
                                     </div>
                                 </DialogPanel>
