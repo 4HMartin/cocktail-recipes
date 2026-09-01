@@ -2,7 +2,7 @@ import {useAppStore} from "../stores/useAppStore.ts";
 import DrinkCard from "../components/DrinkCard.tsx";
 import {useMemo} from "react";
 
-export default function FavoritesPage(){
+export default function Favorites(){
 
     const favorites = useAppStore((state) => state.favorites);
     const hasFavorites = useMemo(() => favorites.length > 0, [favorites]);

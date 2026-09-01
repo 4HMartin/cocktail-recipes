@@ -2,7 +2,7 @@ import {useAppStore} from "../stores/useAppStore.ts";
 import {useMemo} from "react";
 import DrinkCard from "../components/DrinkCard.tsx";
 
-export default function IndexPage(){
+export default function Index(){
 
     const drinks = useAppStore((state) => state.drinks);
 
