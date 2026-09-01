@@ -1,5 +1,7 @@
 import {useAppStore} from "../stores/useAppStore.ts";
 import type {SyntheticEvent} from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export default function GenerateAI() {
 
@@ -39,7 +41,7 @@ export default function GenerateAI() {
                             name="prompt"
                             id="prompt"
                             className="border bg-white p-4 rounded-lg w-full border-slate-800"
-                            placeholder="Genera una receta con ingredientes. Ej. Bebida con Tequila y Fresa"
+                            placeholder="Generate a recipe with ingredients. Ex. A drink made with vodka and mango."
                         />
                         <button
                             type="submit"
@@ -60,10 +62,11 @@ export default function GenerateAI() {
                     {isGenerating &&
                         <p className="text-center font-bold tracking-wide animate-blink mb-6">Generating...</p>
                     }
-                    {recipe}
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {recipe}
+                    </ReactMarkdown>
                 </div>
             </div>
-
         </>
     )
 }
