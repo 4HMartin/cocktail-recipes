@@ -9,7 +9,7 @@ export type RecipesSliceTypes = {
     modal: boolean
 
     fetchCategories: () => Promise<void>
-    searchRecipes: (searchFilters: SearchFilters) => Promise<void>
+    searchRecipes: (searchFilters: SearchFilters) => Promise<boolean>
     selectRecipe: (id: Drink['idDrink']) => Promise<void>
     closeModal: () => void
 }
@@ -30,10 +30,13 @@ export const createRecipeSlice: StateCreator<RecipesSliceTypes> = (set) => ({
         })
     },
     searchRecipes: async (searchFilters) => {
+        let success = false;
         const drinks = await getRecipes(searchFilters);
         set({
             drinks: drinks
         })
+        if(drinks !== undefined) success = true;
+        return success
     },
     selectRecipe: async (id) => {
         const selectedRecipe = await getRecipeById(id);

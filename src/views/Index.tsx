@@ -10,7 +10,7 @@ export default function Index(){
 
     return (
         <>
-            <h1 className="text-6xl font-extrabold">Recipes</h1>
+            <h1 id="recipes-title" className="text-6xl font-extrabold">Recipes</h1>
 
             {hasDrinks ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 my-10 gap-8">

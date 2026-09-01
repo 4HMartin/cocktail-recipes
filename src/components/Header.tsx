@@ -29,7 +29,7 @@ export default function Header(){
         fetchCategories();
     },[]);
 
-    const handleSubmit = (e: { preventDefault: () => void; }) =>{
+    const handleSubmit = async (e: { preventDefault: () => void; }) =>{
         e.preventDefault();
 
         // TODO: validate
@@ -42,7 +42,9 @@ export default function Header(){
         }
 
         // Query the recipes
-        searchRecipes(searchFilters);
+        const success = await searchRecipes(searchFilters);
+
+        if(success) document.getElementById('recipes-title')?.scrollIntoView({behavior: 'smooth'});
     }
 
     return (
