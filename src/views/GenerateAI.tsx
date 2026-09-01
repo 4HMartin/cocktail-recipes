@@ -1,6 +1,27 @@
+import {useAppStore} from "../stores/useAppStore.ts";
+import type {SyntheticEvent} from "react";
 
 export default function GenerateAI() {
 
+    const showNotification = useAppStore(state => state.showNotification);
+    const generateRecipe = useAppStore(state => state.generateRecipe);
+
+    const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const form = new FormData(e.currentTarget);
+        const prompt = form.get('prompt') as string;
+
+        if(prompt.trim() === ''){
+            showNotification({
+                text: 'You must provide the search content',
+                error: true
+            })
+            return
+        }
+
+        await generateRecipe(prompt);
+    }
 
     return (
         <>
@@ -8,7 +29,7 @@ export default function GenerateAI() {
 
             <div className="max-w-4xl mx-auto">
                 <form
-                    onSubmit={() => {}}
+                    onSubmit={handleSubmit}
                     className='flex flex-col space-y-3 py-10'
                 >
                     <div className="relative">

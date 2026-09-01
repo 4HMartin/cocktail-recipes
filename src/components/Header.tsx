@@ -71,7 +71,7 @@ export default function Header(){
                             ({isActive}) =>
                                 isActive ? 'text-orange-500 uppercase font-bold' : 'text-white uppercase font-bold'
                         }>
-                            Generate with AI
+                            Generate using AI
                         </NavLink>
                     </nav>
                 </div>
