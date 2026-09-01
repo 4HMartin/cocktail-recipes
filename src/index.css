@@ -3,3 +3,17 @@
 @utility header-bg-image {
     background-image: url('/bg.jpg');
 }
+
+@theme {
+    --animate-blink: blink 1s ease-in-out infinite;
+
+    @keyframes blink {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.4;
+        }
+    }
+}

@@ -9,7 +9,7 @@ export default function Favorites(){
 
     return (
         <>
-            <h1 className="text-6xl font-extrabold">Favorites</h1>
+            <h1 className="text-6xl font-extrabold uppercase">Favorites</h1>
 
             {hasFavorites ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 my-10 gap-10">
