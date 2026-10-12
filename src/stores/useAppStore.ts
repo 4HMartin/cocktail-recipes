@@ -1,6 +1,6 @@
 import {create} from "zustand"
 import {devtools} from "zustand/middleware";
-import {type RecipesSliceTypes, createRecipeSlice} from "./recipeSlice"
+import {type RecipesSliceTypes, createRecipeSlice} from "./recipeSlice.ts";
 import {type FavoritesSliceType, createFavoritesSlice} from "./favoritesSlice.ts";
 import {type NotificationSliceType, createNotificationSlice} from "./notificationSlice.ts";
 import {type AISlice, createAISlice} from "./aiSlice.ts";
